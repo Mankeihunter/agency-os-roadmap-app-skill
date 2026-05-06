@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{APP_TITLE}}</title>
+<style>
+  :root {
+    --navy: {{BRAND_NAVY}};
+    --navy-light: #2a3b5c;
+    --navy-dark: #0f1a2e;
+    --coral: {{BRAND_CORAL}};
+    --coral-dark: #e55545;
+    --off-white: {{BRAND_OFF_WHITE}};
+    --paper: #ffffff;
+    --ink: #1a2942;
+    --ink-soft: #4a5878;
+    --ink-mute: #8a96a8;
+    --line: #e5e0d8;
+    --line-strong: #c9c2b4;
+    --green: #2a8a55;
+    --amber: #c98a1a;
+    --red: #c14a3a;
+    --shadow-sm: 0 1px 2px rgba(15,26,46,0.06);
+    --shadow-md: 0 4px 12px rgba(15,26,46,0.08);
+    --shadow-lg: 0 12px 32px rgba(15,26,46,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Arial', 'Helvetica Neue', sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: var(--off-white);
+    padding: 28px 40px 24px;
+    border-bottom: 4px solid var(--coral);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  .brand-title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: var(--off-white);
+    font-weight: 400;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .stat-value {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--off-white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(250,247,242,0.7);
+    margin-top: 4px;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 6px;
+    background: rgba(250,247,242,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral) 0%, #ffaa55 100%);
+    transition: width 0.4s ease;
+    border-radius: 3px;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--paper);
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 132px;
+    z-index: 40;
+  }
+
+  .toolbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    background: var(--off-white);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--off-white);
+  }
+
+  .filter-btn.critical.active {
+    background: var(--coral);
+    border-color: var(--coral);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+
+  .btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .btn-danger {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .btn-danger:hover {
+    background: var(--red);
+    color: var(--off-white);
+  }
+
+  /* Main */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 40px 80px;
+  }
+
+  /* Phase */
+  .phase {
+    margin-bottom: 48px;
+    scroll-margin-top: 220px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .phase-title {
+    font-size: 24px;
+    color: var(--navy);
+  }
+
+  .phase-meta {
+    display: flex;
+    gap: 16px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  .phase-progress {
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .phase-goal {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  /* Task card */
+  .task {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line-strong);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+  }
+
+  .task:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .task.critical {
+    border-left-color: var(--coral);
+  }
+
+  .task.done {
+    background: #f4f8f4;
+    border-left-color: var(--green);
+    opacity: 0.85;
+  }
+
+  .task.done .task-title {
+    text-decoration: line-through;
+    color: var(--ink-mute);
+  }
+
+  .task-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .task-checkbox {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .task-checkbox input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: var(--green);
+  }
+
+  .task-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .task-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .task-num {
+    font-family: Georgia, serif;
+    color: var(--coral);
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  .task-title {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--navy);
+    font-weight: 400;
+    flex: 1;
+  }
+
+  .task-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .tag-critical {
+    background: rgba(255,107,90,0.12);
+    color: var(--coral-dark);
+  }
+
+  .tag-time {
+    background: var(--off-white);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+
+  .task-detail {
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: var(--off-white);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--line);
+  }
+
+  .task-detail-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .task-detail-row:last-child { margin-bottom: 0; }
+
+  .task-detail-label {
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .task-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .task-toggle-detail {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .task-toggle-detail:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .task-note-btn {
+    background: transparent;
+    border: 1px solid var(--coral);
+    color: var(--coral-dark);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .task-note-btn:hover {
+    background: var(--coral);
+    color: var(--off-white);
+  }
+
+  .task-note-btn.has-note {
+    background: var(--coral);
+    color: var(--off-white);
+  }
+
+  .task-completed-info {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-left: auto;
+  }
+
+  /* Note section */
+  .task-notes {
+    margin-top: 12px;
+    display: none;
+  }
+
+  .task-notes.open { display: block; }
+
+  .task-notes textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--off-white);
+    resize: vertical;
+  }
+
+  .task-notes textarea:focus {
+    outline: none;
+    border-color: var(--coral);
+    background: var(--paper);
+  }
+
+  .note-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: center;
+  }
+
+  .btn-save {
+    background: var(--navy);
+    color: var(--off-white);
+    border: 1px solid var(--navy);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-save:hover { background: var(--navy-dark); }
+
+  .note-status {
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .note-saved-list {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(255,107,90,0.06);
+    border-left: 3px solid var(--coral);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .note-entry {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .note-entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .note-meta {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .note-text {
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .note-delete {
+    background: none;
+    border: none;
+    color: var(--ink-mute);
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0;
+    margin-left: 8px;
+    text-decoration: underline;
+  }
+
+  .note-delete:hover { color: var(--red); }
+
+  /* Resources */
+  .task-resources {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(26,41,66,0.04);
+    border-left: 3px solid var(--navy);
+    border-radius: 4px;
+  }
+
+  .resources-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .resources-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+
+  .resource-link:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--off-white);
+  }
+
+  .resource-link.external {
+    border-style: dashed;
+  }
+
+  .resource-icon {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--off-white);
+    color: var(--ink-soft);
+    padding: 2px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    line-height: 1;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .resource-link:hover .resource-icon {
+    background: var(--coral);
+    color: var(--off-white);
+    border-color: var(--coral);
+  }
+
+  .resource-link.external .resource-icon {
+    background: rgba(255,107,90,0.1);
+    color: var(--coral-dark);
+  }
+
+  /* Phase nav */
+  .phase-nav {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .phase-nav-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .phase-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phase-nav-link {
+    text-decoration: none;
+    background: var(--off-white);
+    border: 1px solid var(--line);
+    color: var(--navy);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .phase-nav-link:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--off-white);
+  }
+
+  .phase-nav-link .nav-progress {
+    font-size: 11px;
+    color: var(--coral-dark);
+    font-weight: 700;
+  }
+
+  .phase-nav-link:hover .nav-progress {
+    color: #ffaa55;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px 40px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-mute);
+    font-size: 12px;
+    background: var(--paper);
+  }
+
+  /* Hidden filter */
+  .task.hidden { display: none; }
+  .phase.hidden-empty { display: none; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header { padding: 20px; }
+    .toolbar { padding: 12px 20px; top: 158px; }
+    main { padding: 20px; }
+    .header-stats { gap: 16px; }
+    .stat-value { font-size: 22px; }
+    .brand-title { font-size: 18px; }
+    .task-detail-label { min-width: 90px; }
+  }
+
+  /* User-Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,26,46,0.85);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.hidden { display: none; }
+
+  .modal {
+    background: var(--paper);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 36px 36px 32px;
+    max-width: 480px;
+    width: 100%;
+    border-top: 4px solid var(--coral);
+  }
+
+  .modal h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .modal p {
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .user-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .user-option {
+    background: var(--off-white);
+    border: 2px solid var(--line-strong);
+    color: var(--navy);
+    padding: 18px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: Georgia, serif;
+  }
+
+  .user-option:hover {
+    border-color: var(--coral);
+    background: var(--paper);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .user-option-sub {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* Author chips */
+  .author-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .author-markus {
+    background: rgba(255,107,90,0.15);
+    color: var(--coral-dark);
+  }
+
+  .author-josef {
+    background: rgba(42,138,85,0.12);
+    color: var(--green);
+  }
+
+  .author-other {
+    background: var(--off-white);
+    color: var(--ink-soft);
+  }
+
+  /* User badge + sync */
+  .user-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250,247,242,0.12);
+    border: 1px solid rgba(250,247,242,0.2);
+    color: var(--off-white);
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+  }
+
+  .user-badge:hover {
+    background: rgba(250,247,242,0.22);
+  }
+
+  .sync-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250,247,242,0.08);
+    border: 1px solid rgba(250,247,242,0.15);
+    color: rgba(250,247,242,0.85);
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2a8a55;
+  }
+
+  .sync-dot.syncing {
+    background: #c98a1a;
+    animation: pulse 1.4s infinite;
+  }
+
+  .sync-dot.offline {
+    background: var(--red);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(201,138,26,0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(201,138,26,0); }
+    100% { box-shadow: 0 0 0 0 rgba(201,138,26,0); }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: var(--off-white);
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="modal-backdrop hidden" id="user-modal">
+  <div class="modal">
+    <h2>{{USER_MODAL_TITLE}}</h2>
+    <p>{{USER_MODAL_SUBTITLE}}</p>
+    <div class="user-options" id="user-options">
+      <!-- dynamisch generiert aus TEAM_MEMBERS -->
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-eyebrow">{{APP_EYEBROW}}</div>
+      <h1 class="brand-title">{{APP_HEADLINE}}</h1>
+      <div class="user-meta">
+        <span class="user-badge" id="user-badge" title="Klicken zum Wechseln">
+          <span id="user-badge-name">.</span>
+        </span>
+        <span class="sync-indicator" id="sync-indicator" title="Sync-Status">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-label">Verbinden.</span>
+        </span>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-value" id="stat-done">0</div>
+        <div class="stat-label">Erledigt</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-total">{{TOTAL_TASKS}}</div>
+        <div class="stat-label">Tasks</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-percent">0%</div>
+        <div class="stat-label">Fortschritt</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-hours">0h</div>
+        <div class="stat-label">/ {{TOTAL_HOURS_LABEL}}</div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width: 1200px; margin: 16px auto 0;">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Alle</button>
+      <button class="filter-btn" data-filter="open">Offen</button>
+      <button class="filter-btn" data-filter="done">Erledigt</button>
+      <button class="filter-btn critical" data-filter="critical">Kritischer Pfad</button>
+      <button class="filter-btn" data-filter="notes">Mit Rückfragen</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-export">Export JSON</button>
+      <button class="btn" id="btn-print">Drucken</button>
+      <button class="btn btn-danger" id="btn-reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <nav class="phase-nav">
+    <div class="phase-nav-title">Springen zu Phase</div>
+    <div class="phase-nav-links" id="phase-nav-links"></div>
+  </nav>
+
+  <div id="phases"></div>
+</main>
+
+<footer>
+  Built with Agency OS . AI Lead Builder . Synchronisiert via Supabase . lokaler Cache als Offline-Fallback.
+</footer>
+
+<div class="toast" id="toast">Gespeichert</div>
+
+<script>
+const ROADMAP_DATA = {{ROADMAP_DATA_JSON}};
+
+const RESOURCES_BY_TASK = {{RESOURCES_BY_TASK_JSON}};
+
+const RESOURCE_ICONS = {
+  md: 'MD',
+  docx: 'DOC',
+  html: 'WEB',
+  external: '↗'
+};
+
+// ---------- Configuration (auto-generated by skill) ----------
+const WORKSPACE_SLUG = '{{WORKSPACE_SLUG}}';
+const SYNC_MODE = '{{SYNC_MODE}}';  // 'local' or 'supabase'
+const SUPABASE_URL = '{{SUPABASE_URL}}';
+const SUPABASE_ANON_KEY = '{{SUPABASE_ANON_KEY}}';
+const TEAM_MEMBERS = {{TEAM_MEMBERS_JSON}};
+const STORAGE_KEY = `roadmap-${WORKSPACE_SLUG}-v1`;
+const USER_KEY = `roadmap-${WORKSPACE_SLUG}-user`;
+
+const sb = (SYNC_MODE === 'supabase' && window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+let state = loadState();
+let currentUser = localStorage.getItem(USER_KEY) || null;
+let activeFilter = 'all';
+let isOnline = false;
+let realtimeChannel = null;
+
+// Render team-member buttons in modal
+function renderUserOptions() {
+  const wrap = document.getElementById('user-options');
+  if (!wrap) return;
+  wrap.innerHTML = TEAM_MEMBERS.map(m => `
+    <button class="user-option" data-user="${m.name.replace(/"/g, '&quot;')}">
+      ${m.name.replace(/</g, '&lt;')}
+      ${m.role ? `<span class="user-option-sub">${m.role.replace(/</g, '&lt;')}</span>` : ''}
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.user-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentUser = btn.dataset.user;
+      localStorage.setItem(USER_KEY, currentUser);
+      document.getElementById('user-badge-name').textContent = currentUser;
+      hideUserModal();
+      if (SYNC_MODE === 'supabase') initCloudSync();
+      else { setSyncStatus('offline', 'Lokal'); render(); }
+    });
+  });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { console.warn('Load failed', e); }
+  return { tasks: {}, lastSaved: null };
+}
+
+function saveState() {
+  state.lastSaved = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getTaskState(id) {
+  if (!state.tasks[id]) state.tasks[id] = { done: false, completedAt: null, completedBy: null, notes: [] };
+  return state.tasks[id];
+}
+
+function setSyncStatus(status, label) {
+  const dot = document.getElementById('sync-dot');
+  const lbl = document.getElementById('sync-label');
+  if (!dot || !lbl) return;
+  dot.classList.remove('syncing', 'offline');
+  if (status === 'syncing') dot.classList.add('syncing');
+  if (status === 'offline') dot.classList.add('offline');
+  lbl.textContent = label;
+}
+
+function authorClassFor(name) {
+  if (!name) return 'author-other';
+  const n = name.toLowerCase();
+  if (n === 'markus') return 'author-markus';
+  if (n === 'josef') return 'author-josef';
+  return 'author-other';
+}
+
+function authorChip(name) {
+  if (!name) return '';
+  return `<span class="author-chip ${authorClassFor(name)}">${escapeHtml(name)}</span>`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
+         d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+function render() {
+  const phasesEl = document.getElementById('phases');
+  phasesEl.innerHTML = '';
+
+  ROADMAP_DATA.phases.forEach(phase => {
+    const phaseEl = document.createElement('section');
+    phaseEl.className = 'phase';
+    phaseEl.id = phase.id;
+
+    const doneCount = phase.tasks.filter(t => getTaskState(t.id).done).length;
+    const totalCount = phase.tasks.length;
+
+    phaseEl.innerHTML = `
+      <div class="phase-header">
+        <h2 class="phase-title">${escapeHtml(phase.title)}</h2>
+        <div class="phase-meta">
+          <span>${escapeHtml(phase.week)}</span>
+          <span class="phase-progress">${doneCount} / ${totalCount}</span>
+          <span>~${phase.hours}h</span>
+        </div>
+      </div>
+      <p class="phase-goal">Ziel: ${escapeHtml(phase.goal)}</p>
+      <div class="phase-tasks"></div>
+    `;
+
+    const tasksEl = phaseEl.querySelector('.phase-tasks');
+    phase.tasks.forEach(task => tasksEl.appendChild(buildTaskEl(task)));
+    phasesEl.appendChild(phaseEl);
+  });
+
+  renderNav();
+  updateStats();
+  applyFilter();
+}
+
+function buildTaskEl(task) {
+  const ts = getTaskState(task.id);
+  const el = document.createElement('div');
+  el.className = 'task';
+  el.dataset.taskId = task.id;
+  if (task.critical) el.classList.add('critical');
+  if (ts.done) el.classList.add('done');
+
+  const hasNotes = ts.notes && ts.notes.length > 0;
+  const resources = RESOURCES_BY_TASK[task.id] || [];
+
+  el.innerHTML = `
+    <div class="task-row">
+      <div class="task-checkbox">
+        <input type="checkbox" id="task-${task.id}" ${ts.done ? 'checked' : ''}>
+      </div>
+      <div class="task-body">
+        <div class="task-head">
+          <span class="task-num">Task ${task.id}</span>
+          <h3 class="task-title">${escapeHtml(task.title)}</h3>
+          <div class="task-tags">
+            ${task.critical ? '<span class="tag tag-critical">Kritisch</span>' : ''}
+            <span class="tag tag-time">${escapeHtml(task.time)}</span>
+          </div>
+        </div>
+        <div class="task-detail" data-detail-for="${task.id}" style="display:none;">
+          <div class="task-detail-row"><span class="task-detail-label">Vorbedingung:</span><span>${escapeHtml(task.precondition)}</span></div>
+          <div class="task-detail-row"><span class="task-detail-label">Aufgabe:</span><span>${escapeHtml(task.aufgabe)}</span></div>
+          <div class="task-detail-row"><span class="task-detail-label">Output:</span><span>${escapeHtml(task.output)}</span></div>
+        </div>
+        ${resources.length > 0 ? renderResources(resources) : ''}
+        <div class="task-actions">
+          <button class="task-toggle-detail" data-toggle="${task.id}">Details</button>
+          <button class="task-note-btn ${hasNotes ? 'has-note' : ''}" data-note-toggle="${task.id}">
+            ${hasNotes ? `Notiz / Rückfrage (${ts.notes.length})` : 'Notiz / Rückfrage'}
+          </button>
+          ${ts.done && ts.completedAt ? `<span class="task-completed-info">Erledigt: ${fmtDate(ts.completedAt)}${ts.completedBy ? ' . ' : ''}</span>${ts.completedBy ? authorChip(ts.completedBy) : ''}` : ''}
+        </div>
+        <div class="task-notes" data-notes-for="${task.id}">
+          <textarea placeholder="Frage oder Notiz eintragen . z.B. 'Stripe-Account fehlt noch' oder 'Wie binde ich Webhook in Quentn ein?'" data-note-input="${task.id}"></textarea>
+          <div class="note-actions">
+            <button class="btn-save" data-note-save="${task.id}">Speichern</button>
+            <span class="note-status" data-note-status="${task.id}"></span>
+          </div>
+          ${hasNotes ? renderNotesList(task.id, ts.notes) : ''}
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Wire events
+  el.querySelector(`#task-${task.id}`).addEventListener('change', (e) => toggleDone(task.id, e.target.checked));
+  el.querySelector(`[data-toggle="${task.id}"]`).addEventListener('click', () => toggleDetail(task.id));
+  el.querySelector(`[data-note-toggle="${task.id}"]`).addEventListener('click', () => toggleNotes(task.id));
+  el.querySelector(`[data-note-save="${task.id}"]`).addEventListener('click', () => saveNote(task.id));
+
+  return el;
+}
+
+function renderResources(resources) {
+  return `<div class="task-resources">
+    <div class="resources-label">Ressourcen . direkt öffnen</div>
+    <div class="resources-grid">
+      ${resources.map(r => `
+        <a href="${escapeAttr(r.path)}" target="_blank" rel="noopener" class="resource-link ${r.type === 'external' ? 'external' : ''}">
+          <span class="resource-icon">${RESOURCE_ICONS[r.type] || '?'}</span>
+          ${escapeHtml(r.name)}
+        </a>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function escapeAttr(str) {
+  return (str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderNotesList(taskId, notes) {
+  return `<div class="note-saved-list">
+    ${notes.map((n, i) => `
+      <div class="note-entry">
+        <div class="note-meta">
+          ${fmtDate(n.timestamp)}
+          ${n.author ? authorChip(n.author) : ''}
+          <button class="note-delete" data-delete-note="${n.id || (taskId + '-' + i)}" data-task-id="${taskId}">löschen</button>
+        </div>
+        <div class="note-text">${escapeHtml(n.text)}</div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+async function toggleDone(taskId, checked) {
+  const ts = getTaskState(taskId);
+  const now = new Date().toISOString();
+  ts.done = checked;
+  ts.completedAt = checked ? now : null;
+  ts.completedBy = checked ? currentUser : null;
+  saveState();
+  render();
+  showToast(checked ? `Task ${taskId} erledigt` : `Task ${taskId} wieder offen`);
+
+  if (sb && isOnline) {
+    setSyncStatus('syncing', 'Sync.');
+    const { error } = await sb.from('roadmap_tasks').upsert({
+      workspace: WORKSPACE_SLUG,
+      task_id: taskId,
+      done: checked,
+      completed_at: checked ? now : null,
+      completed_by: checked ? currentUser : null,
+      updated_at: now,
+      updated_by: currentUser
+    }, { onConflict: 'workspace,task_id' });
+    if (error) {
+      console.warn('Sync failed:', error);
+      setSyncStatus('offline', 'Sync-Fehler');
+      showToast('Sync fehlgeschlagen . lokal gespeichert');
+    } else {
+      setSyncStatus('online', 'Synced');
+    }
+  }
+}
+
+function toggleDetail(taskId) {
+  const el = document.querySelector(`[data-detail-for="${taskId}"]`);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleNotes(taskId) {
+  const el = document.querySelector(`[data-notes-for="${taskId}"]`);
+  el.classList.toggle('open');
+  if (el.classList.contains('open')) {
+    el.querySelector('textarea').focus();
+  }
+}
+
+async function saveNote(taskId) {
+  const input = document.querySelector(`[data-note-input="${taskId}"]`);
+  const text = input.value.trim();
+  if (!text) {
+    document.querySelector(`[data-note-status="${taskId}"]`).textContent = 'Leer.';
+    return;
+  }
+
+  const tempId = 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  const note = {
+    id: tempId,
+    text,
+    timestamp: new Date().toISOString(),
+    author: currentUser
+  };
+
+  const ts = getTaskState(taskId);
+  ts.notes = ts.notes || [];
+  ts.notes.unshift(note);
+  saveState();
+  input.value = '';
+  showToast('Notiz gespeichert');
+  render();
+  setTimeout(() => {
+    const reopen = document.querySelector(`[data-notes-for="${taskId}"]`);
+    if (reopen) reopen.classList.add('open');
+  }, 50);
+
+  if (sb && isOnline) {
+    setSyncStatus('syncing', 'Sync.');
+    const { data, error } = await sb.from('roadmap_notes').insert({
+      workspace: WORKSPACE_SLUG,
+      task_id: taskId,
+      text,
+      author: currentUser
+    }).select().single();
+
+    if (error) {
+      console.warn('Note sync failed:', error);
+      setSyncStatus('offline', 'Sync-Fehler');
+    } else if (data) {
+      // Replace temp id with real one
+      const idx = ts.notes.findIndex(n => n.id === tempId);
+      if (idx >= 0) {
+        ts.notes[idx].id = data.id;
+        ts.notes[idx].timestamp = data.created_at;
+      }
+      saveState();
+      setSyncStatus('online', 'Synced');
+    }
+  }
+}
+
+async function deleteNote(noteId, taskId) {
+  if (!confirm('Notiz löschen?')) return;
+  const ts = getTaskState(taskId);
+  if (!ts.notes) return;
+  ts.notes = ts.notes.filter(n => n.id !== noteId);
+  saveState();
+  render();
+
+  if (sb && isOnline && !String(noteId).startsWith('local-') && !String(noteId).includes('-')) {
+    // Real UUID, push delete
+  }
+  if (sb && isOnline && /^[0-9a-f]{8}-/.test(String(noteId))) {
+    setSyncStatus('syncing', 'Sync.');
+    const { error } = await sb.from('roadmap_notes').delete().eq('id', noteId);
+    if (error) {
+      console.warn('Delete failed:', error);
+      setSyncStatus('offline', 'Sync-Fehler');
+    } else {
+      setSyncStatus('online', 'Synced');
+    }
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const del = e.target.dataset.deleteNote;
+  if (del) {
+    const taskId = parseInt(e.target.dataset.taskId);
+    deleteNote(del, taskId);
+  }
+});
+
+function updateStats() {
+  let done = 0, total = 0, hoursDone = 0;
+  ROADMAP_DATA.phases.forEach(phase => {
+    phase.tasks.forEach(task => {
+      total++;
+      if (getTaskState(task.id).done) {
+        done++;
+        hoursDone += task.hours;
+      }
+    });
+  });
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-percent').textContent = percent + '%';
+  document.getElementById('stat-hours').textContent = hoursDone.toFixed(1).replace('.0', '') + 'h';
+  document.getElementById('progress-fill').style.width = percent + '%';
+}
+
+function renderNav() {
+  const navEl = document.getElementById('phase-nav-links');
+  navEl.innerHTML = ROADMAP_DATA.phases.map(phase => {
+    const done = phase.tasks.filter(t => getTaskState(t.id).done).length;
+    const total = phase.tasks.length;
+    return `<a href="#${phase.id}" class="phase-nav-link">
+      ${escapeHtml(phase.title.replace('Phase ', 'P'))}
+      <span class="nav-progress">${done}/${total}</span>
+    </a>`;
+  }).join('');
+}
+
+function applyFilter() {
+  document.querySelectorAll('.task').forEach(el => {
+    const taskId = parseInt(el.dataset.taskId);
+    const ts = getTaskState(taskId);
+    const task = findTask(taskId);
+    let show = true;
+    if (activeFilter === 'open') show = !ts.done;
+    else if (activeFilter === 'done') show = ts.done;
+    else if (activeFilter === 'critical') show = task.critical;
+    else if (activeFilter === 'notes') show = ts.notes && ts.notes.length > 0;
+    el.classList.toggle('hidden', !show);
+  });
+  // Hide phases with no visible tasks
+  document.querySelectorAll('.phase').forEach(phaseEl => {
+    const visible = phaseEl.querySelectorAll('.task:not(.hidden)').length;
+    phaseEl.classList.toggle('hidden-empty', visible === 0);
+  });
+}
+
+function findTask(id) {
+  for (const phase of ROADMAP_DATA.phases) {
+    const t = phase.tasks.find(t => t.id === id);
+    if (t) return t;
+  }
+  return null;
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilter();
+  });
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const exportData = {
+    exported: new Date().toISOString(),
+    state,
+    summary: {
+      total: 0, done: 0, openNotes: 0
+    }
+  };
+  ROADMAP_DATA.phases.forEach(p => p.tasks.forEach(t => {
+    exportData.summary.total++;
+    const ts = getTaskState(t.id);
+    if (ts.done) exportData.summary.done++;
+    if (ts.notes && ts.notes.length > 0) exportData.summary.openNotes += ts.notes.length;
+  }));
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `roadmap-progress-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Export heruntergeladen');
+});
+
+document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+document.getElementById('btn-reset').addEventListener('click', async () => {
+  if (!confirm('Wirklich ALLES zurücksetzen? Alle Häkchen und Notizen werden für BEIDE Nutzer gelöscht.')) return;
+  if (!confirm('Letzte Warnung: Das löscht auch Josefs Daten. Sicher?')) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+  state = { tasks: {}, lastSaved: null };
+  render();
+
+  if (sb && isOnline) {
+    setSyncStatus('syncing', 'Reset.');
+    await sb.from('roadmap_notes').delete().eq('workspace', WORKSPACE_SLUG);
+    await sb.from('roadmap_tasks').delete().eq('workspace', WORKSPACE_SLUG);
+    setSyncStatus('online', 'Synced');
+  }
+  showToast('Reset abgeschlossen');
+});
+
+// ---------- User-Selection ----------
+function showUserModal() {
+  document.getElementById('user-modal').classList.remove('hidden');
+}
+function hideUserModal() {
+  document.getElementById('user-modal').classList.add('hidden');
+}
+// User-Options werden dynamisch in renderUserOptions() gebunden
+document.getElementById('user-badge').addEventListener('click', showUserModal);
+
+// ---------- Cloud Sync ----------
+async function loadFromCloud() {
+  if (!sb) return false;
+  setSyncStatus('syncing', 'Lade.');
+  try {
+    const [tasksRes, notesRes] = await Promise.all([
+      sb.from('roadmap_tasks').select('*').eq('workspace', WORKSPACE_SLUG),
+      sb.from('roadmap_notes').select('*').eq('workspace', WORKSPACE_SLUG).order('created_at', { ascending: false })
+    ]);
+
+    if (tasksRes.error) throw tasksRes.error;
+    if (notesRes.error) throw notesRes.error;
+
+    // Reset state.tasks (but keep structure)
+    state.tasks = {};
+
+    (tasksRes.data || []).forEach(row => {
+      state.tasks[row.task_id] = {
+        done: row.done,
+        completedAt: row.completed_at,
+        completedBy: row.completed_by,
+        notes: []
+      };
+    });
+
+    (notesRes.data || []).forEach(row => {
+      const ts = getTaskState(row.task_id);
+      ts.notes.push({
+        id: row.id,
+        text: row.text,
+        timestamp: row.created_at,
+        author: row.author
+      });
+    });
+
+    saveState();
+    isOnline = true;
+    setSyncStatus('online', 'Synced');
+    render();
+    return true;
+  } catch (e) {
+    console.warn('Cloud load failed:', e);
+    isOnline = false;
+    setSyncStatus('offline', 'Offline . lokal');
+    return false;
+  }
+}
+
+function subscribeRealtime() {
+  if (!sb) return;
+  if (realtimeChannel) sb.removeChannel(realtimeChannel);
+
+  realtimeChannel = sb
+    .channel(`roadmap-sync-${WORKSPACE_SLUG}`)
+    .on('postgres_changes', {
+      event: '*', schema: 'public', table: 'roadmap_tasks',
+      filter: `workspace=eq.${WORKSPACE_SLUG}`
+    }, (payload) => handleTaskChange(payload))
+    .on('postgres_changes', {
+      event: '*', schema: 'public', table: 'roadmap_notes',
+      filter: `workspace=eq.${WORKSPACE_SLUG}`
+    }, (payload) => handleNoteChange(payload))
+    .subscribe((status) => {
+      if (status === 'SUBSCRIBED') console.log('Realtime active for', WORKSPACE_SLUG);
+    });
+}
+
+function handleTaskChange(payload) {
+  const row = payload.new || payload.old;
+  if (!row) return;
+  const ts = getTaskState(row.task_id);
+
+  if (payload.eventType === 'DELETE') {
+    state.tasks[row.task_id] = { done: false, completedAt: null, completedBy: null, notes: ts.notes || [] };
+  } else {
+    // Skip if it's our own update (avoid race)
+    if (payload.new.updated_by === currentUser) {
+      const localTime = ts.completedAt ? new Date(ts.completedAt).getTime() : 0;
+      const remoteTime = payload.new.completed_at ? new Date(payload.new.completed_at).getTime() : 0;
+      if (Math.abs(localTime - remoteTime) < 3000) return; // recent self-update, skip
+    }
+    ts.done = payload.new.done;
+    ts.completedAt = payload.new.completed_at;
+    ts.completedBy = payload.new.completed_by;
+    if (payload.new.completed_by && payload.new.completed_by !== currentUser) {
+      showToast(`${payload.new.completed_by} hat Task ${row.task_id} ${payload.new.done ? 'erledigt' : 'wieder geöffnet'}`);
+    }
+  }
+  saveState();
+  render();
+}
+
+function handleNoteChange(payload) {
+  if (payload.eventType === 'INSERT') {
+    const row = payload.new;
+    const ts = getTaskState(row.task_id);
+    ts.notes = ts.notes || [];
+    // Skip if already present (own insert)
+    if (ts.notes.find(n => n.id === row.id)) return;
+    ts.notes.unshift({
+      id: row.id,
+      text: row.text,
+      timestamp: row.created_at,
+      author: row.author
+    });
+    if (row.author && row.author !== currentUser) {
+      showToast(`${row.author} hat eine Notiz zu Task ${row.task_id} hinterlassen`);
+    }
+  } else if (payload.eventType === 'DELETE') {
+    const row = payload.old;
+    Object.values(state.tasks).forEach(t => {
+      if (t.notes) t.notes = t.notes.filter(n => n.id !== row.id);
+    });
+  }
+  saveState();
+  render();
+}
+
+async function initCloudSync() {
+  if (!sb) {
+    setSyncStatus('offline', 'Offline . lokal');
+    render();
+    return;
+  }
+  const ok = await loadFromCloud();
+  if (ok) {
+    subscribeRealtime();
+  }
+}
+
+// Phase nav smooth scroll
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.phase-nav-link');
+  if (link) {
+    e.preventDefault();
+    const id = link.getAttribute('href').substring(1);
+    const target = document.getElementById(id);
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.pageYOffset - 200;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+});
+
+// ---------- Boot ----------
+renderUserOptions();
+render();
+
+if (SYNC_MODE === 'local') {
+  // Solo-Modus: keine Team-Auswahl nötig, verstecke Sync-Indikator
+  document.getElementById('sync-indicator').style.display = 'none';
+  document.getElementById('user-badge').style.display = 'none';
+  if (!currentUser && TEAM_MEMBERS.length > 0) currentUser = TEAM_MEMBERS[0].name;
+  if (!currentUser) currentUser = 'Owner';
+  localStorage.setItem(USER_KEY, currentUser);
+} else if (SYNC_MODE === 'supabase') {
+  if (currentUser) {
+    document.getElementById('user-badge-name').textContent = currentUser;
+    initCloudSync();
+  } else {
+    setSyncStatus('offline', 'Wähle Profil');
+    showUserModal();
+  }
+}
+</script>
+</body>
+</html>
