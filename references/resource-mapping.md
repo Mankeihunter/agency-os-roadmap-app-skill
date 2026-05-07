@@ -54,6 +54,7 @@ Pro Task: kombiniere `title` + `aufgabe` + `output` zu einem Such-Text. Suche in
    | "ThriveCart" | `https://thrivecart.com` |
    | "Quentn" | `https://quentn.com` |
    | "Calendly" | `https://calendly.com` |
+   | "Book Like a Boss" / "BLAB" | `https://www.booklikeaboss.com` |
    | "Tally" | `https://tally.so` |
    | "Netlify" | `https://netlify.com` |
    | "Plausible" | `https://plausible.io` |
